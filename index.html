@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>スガイランドリー8条店｜旭川市のクリーニング・コインランドリー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1f2a2e;
+    --sub: #5d6b70;
+    --line: #c9d6d9;
+    --paper: #f5f9f9;
+    --white: #ffffff;
+    --mincho: "Noto Serif JP", "Yu Mincho", "游明朝", serif;
+    --gothic: "Noto Sans JP", "Hiragino Sans", "Meiryo", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--gothic);
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 2;
+    letter-spacing: 0.06em;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+
+  /* FV */
+  .fv {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(135deg, #cfe6ea 0%, #bfdde2 55%, #d9eef0 100%);
+  }
+  .fv__bg {
+    position: absolute;
+    inset: 0;
+    background: url("images/fv.jpg") center / cover no-repeat;
+    z-index: -2;
+  }
+  .fv__bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(220,238,241,0.45) 0%, rgba(220,238,241,0.1) 60%, rgba(220,238,241,0) 100%);
+  }
+  .fv__brand {
+    position: absolute;
+    top: 56px;
+    left: 56px;
+    writing-mode: vertical-rl;
+    font-family: var(--mincho);
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--sub);
+    line-height: 2.4;
+  }
+  .fv__copy {
+    position: absolute;
+    top: 56px;
+    left: 110px;
+  }
+  .fv__catch {
+    writing-mode: vertical-rl;
+    font-family: var(--mincho);
+    font-weight: 400;
+    font-size: clamp(26px, 3.4vw, 44px);
+    line-height: 2.1;
+    letter-spacing: 0.28em;
+    white-space: nowrap;
+  }
+  .fv__catch span { display: block; }
+  .fv__side {
+    position: absolute;
+    right: 0;
+    top: 56px;
+    width: max-content;
+    padding-right: 4vw;
+  }
+  .fv__intro {
+    font-size: 15px;
+    line-height: 2.2;
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+    white-space: nowrap;
+  }
+  .fv__cta-wrap { margin-top: 0; text-align: right; }
+
+  /* Button */
+  .btn {
+    display: inline-block;
+    min-width: 220px;
+    padding: 18px 36px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--white);
+    font-family: var(--gothic);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .5s ease, color .5s ease, letter-spacing .5s ease, transform .5s ease;
+  }
+  .btn:hover {
+    background: transparent;
+    color: var(--ink);
+    letter-spacing: 0.28em;
+    transform: translateY(-2px);
+  }
+  .btn--ghost { background: transparent; color: var(--ink); }
+  .btn--ghost:hover { background: var(--ink); color: var(--white); }
+
+  /* Common */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+  .sec { padding: 200px 0; }
+  .sec--tint { background: var(--paper); }
+  .label {
+    font-family: var(--mincho);
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--sub);
+    margin-bottom: 20px;
+  }
+  .title {
+    font-family: var(--mincho);
+    font-weight: 400;
+    font-size: clamp(24px, 3vw, 34px);
+    letter-spacing: 0.18em;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    word-break: keep-all;
+    line-break: strict;
+  }
+  .text {
+    font-size: 15px;
+    line-height: 2.2;
+    color: var(--sub);
+    word-break: keep-all;
+    line-break: strict;
+  }
+
+  /* 左右交互 */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 96px;
+    align-items: center;
+  }
+  .split + .split { margin-top: 160px; }
+  .split__img { overflow: hidden; }
+  .split__img img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    transition: transform 1.2s ease;
+  }
+  .split__img:hover img { transform: scale(1.03); }
+  .split--right .split__img { order: 2; }
+  .split--right .split__body { order: 1; }
+
+  /* Proposal (centered, no image) */
+  .proposal { max-width: 720px; margin: 0 auto; text-align: center; }
+  .proposal .text { margin: 0 auto; }
+  .proposal__lead {
+    font-family: var(--mincho);
+    font-size: 16px;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  /* Reviews */
+  .reviews {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 80px;
+  }
+  .review { border-top: 1px solid var(--line); padding: 40px 0 0; }
+  .review__stars { font-size: 13px; letter-spacing: 0.2em; color: var(--sub); margin-bottom: 20px; }
+  .review p { font-size: 14px; line-height: 2.1; color: var(--sub); word-break: keep-all; line-break: strict; }
+
+  /* Info */
+  .info {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 96px;
+    align-items: start;
+  }
+  .info dl { margin-top: 8px; }
+  .info dl div {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .info dt { color: var(--sub); letter-spacing: 0.12em; }
+  .info dd { word-break: keep-all; }
+  .info dd a { color: var(--ink); text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .map iframe { display: block; width: 100%; height: 380px; border: 0; }
+  .map__btn { margin-top: 28px; text-align: right; }
+
+  footer { padding: 80px 0 60px; text-align: center; border-top: 1px solid var(--line); }
+  footer .brand { font-family: var(--mincho); letter-spacing: 0.3em; font-size: 14px; margin-bottom: 8px; }
+  footer small { font-size: 11px; letter-spacing: 0.2em; color: var(--sub); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1.2s ease, transform 1.2s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .sec { padding: 140px 0; }
+    .split, .info { grid-template-columns: 1fr; gap: 56px; }
+    .split + .split { margin-top: 110px; }
+    .split--right .split__img, .split--right .split__body { order: initial; }
+    .split__img img { aspect-ratio: 4 / 3; }
+    .reviews { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .fv { min-height: 100svh; }
+    .fv__brand { top: 32px; left: 20px; font-size: 10px; }
+    .fv__copy { top: 32px; left: 52px; }
+    .fv__catch { font-size: clamp(26px, 8vw, 36px); line-height: 2; letter-spacing: 0.22em; }
+    .fv__side { position: relative; right: auto; bottom: auto; width: auto; padding: 0 24px 56px 56px; margin-top: auto; }
+    .fv__intro { font-size: 13px; margin-bottom: 28px; white-space: normal; word-break: keep-all; }
+    .btn { min-width: 100%; }
+    .wrap { padding: 0 24px; }
+    .sec { padding: 110px 0; }
+    .label { font-size: 11px; }
+    .title { margin-bottom: 28px; }
+    .map iframe { height: 300px; }
+    .info dl div { grid-template-columns: 90px 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="fv">
+  <div class="fv__bg" role="img" aria-label="スガイランドリー8条店のイメージ"></div>
+  <p class="fv__brand">スガイランドリー8条店</p>
+  <div class="fv__copy">
+    <h1 class="fv__catch">
+      <span>清潔を、</span>
+      <span>暮らしのそばに。</span>
+    </h1>
+  </div>
+  <div class="fv__side">
+    <p class="fv__intro">
+      旭川市8条通のクリーニング・コインランドリー。<br>
+      清潔な店内で、クリーニングとコインランドリーを<br>
+      落ち着いてご利用いただけます。
+    </p>
+    <div class="fv__cta-wrap">
+      <a class="btn" href="#info">店舗情報を見る</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="split reveal">
+      <div class="split__img"><img src="images/service-01.jpg" alt="店内の様子"></div>
+      <div class="split__body">
+        <p class="label">FEATURE 01</p>
+        <h2 class="title">清潔な店内で、<br>安心して過ごせる</h2>
+        <p class="text">
+          店内は清潔感があり、キッズスペースや休憩スペースなど、細かな部分にも配慮したつくりです。
+          落ち着いた雰囲気で、ゆっくりお過ごしいただけます。
+        </p>
+      </div>
+    </div>
+
+    <div class="split split--right reveal">
+      <div class="split__img"><img src="images/service-02.jpg" alt="コインランドリーの様子"></div>
+      <div class="split__body">
+        <p class="label">FEATURE 02</p>
+        <h2 class="title">最新の洗濯機と、<br>無料のアイロンスペース</h2>
+        <p class="text">
+          洗濯機は最新のものを使用しています。無料で使えるアイロンスペースや、
+          洗濯機に入れる前に部分汚れを落とせるスペースもご用意しています。
+        </p>
+      </div>
+    </div>
+
+    <div class="split reveal">
+      <div class="split__img"><img src="images/service-03.jpg" alt="クリーニング品の仕上がり"></div>
+      <div class="split__body">
+        <p class="label">FEATURE 03</p>
+        <h2 class="title">専門スタッフが、<br>お品物に合わせてご案内</h2>
+        <p class="text">
+          専門のスタッフがお品物の状態に合わせてアドバイスいたします。
+          通常のクリーニングも承っておりますので、お気軽にご相談ください。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tint">
+  <div class="wrap">
+    <p class="label reveal">VOICE</p>
+    <h2 class="title reveal">お客様の声</h2>
+    <div class="reviews">
+      <article class="review reveal">
+        <p class="review__stars">★★★★☆</p>
+        <p>
+          店内はとても綺麗で清潔感があります。専門のスタッフの方にアドバイスもいただけました。
+          毛布と羊毛の掛け布団を洗濯・乾燥し、ふかふかに仕上がりました。
+          落ち着いた雰囲気なので、また利用したいと思います。
+        </p>
+      </article>
+      <article class="review reveal">
+        <p class="review__stars">★★★★☆</p>
+        <p>
+          通常のクリーニングも扱っていて、無人のコインランドリーとは違い、対応も親切です。
+          無料でアイロンが使えるほか、洗濯機に入れる前に部分汚れを落とせるスペースもあり、とても良いと思います。
+        </p>
+      </article>
+      <article class="review reveal">
+        <p class="review__stars">★★★★★</p>
+        <p>
+          店内は清潔感があり、洗濯機も最新のものを使っています。
+          アイロンの貸し出しもあり、親切なコインランドリーでした。
+        </p>
+      </article>
+      <article class="review reveal">
+        <p class="review__stars">★★★★★</p>
+        <p>
+          掛布団を乾燥付きで洗いました。待ち時間は約50分でしたが、しっかり乾いていて臭いもとれていました。
+          綺麗で休憩スペースもあり、気に入りました。
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="proposal reveal">
+      <p class="label">PROPOSAL FOR BUSINESS</p>
+      <p class="proposal__lead">法人・事業所さまへのご提案</p>
+      <h2 class="title">LINE予約連動<br>24時間受取りロッカー<br>＆ スピーディ車上受渡</h2>
+      <p class="text">
+        LINEで予約いただいたお品物を、24時間いつでも受け取れるロッカーでお渡しします。
+        お車から出ずに受け渡しできる車上受渡もご利用いただけ、法人・事業所さまの忙しい毎日に寄り添うご提案です。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="info">
+  <div class="wrap">
+    <div class="info">
+      <div>
+        <p class="label reveal">ACCESS</p>
+        <h2 class="title reveal">店舗情報</h2>
+        <dl class="reveal">
+          <div><dt>店名</dt><dd>スガイランドリー8条店</dd></div>
+          <div><dt>住所</dt><dd>北海道旭川市8条通10丁目</dd></div>
+          <div><dt>電話</dt><dd><a href="tel:0166238071">(0166) 23-8071</a></dd></div>
+          <div><dt>定休日</dt><dd>日曜日</dd></div>
+          <div><dt>会社名</dt><dd>スガイランドリー株式会社</dd></div>
+          <div><dt>代表者</dt><dd>代表取締役 菅井謙敬</dd></div>
+          <div><dt>メール</dt><dd><a href="mailto:info@cl-sugai.com">info@cl-sugai.com</a></dd></div>
+          <div><dt>HP</dt><dd><a href="https://cl-sugai.com/" target="_blank" rel="noopener">cl-sugai.com</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/sugai_laundry_asahikawa/" target="_blank" rel="noopener">sugai_laundry_asahikawa</a></dd></div>
+        </dl>
+      </div>
+      <div class="map reveal">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.99029236635!2d142.36474017569566!3d43.773060344671364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f0ce7fd2364e8b9%3A0xc8c23fe464a42e1!2z44K544Ks44Kk44Op44Oz44OJ44Oq44O8OOadoeW6lw!5e0!3m2!1sja!2sjp!4v1796187137687!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="スガイランドリー8条店の地図"></iframe>
+        <div class="map__btn">
+          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%E6%97%AD%E5%B7%9D%E5%B8%82%EF%BC%98%E6%9D%A1%E9%80%9A%EF%BC%91%EF%BC%90%E4%B8%81%E7%9B%AE" target="_blank" rel="noopener">地図を開く</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="brand">スガイランドリー8条店</p>
+  <small>© Sugai Laundry. All rights reserved.</small>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("is-visible");
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
